@@ -1,0 +1,309 @@
+{
+  "info": {
+    "name": "Charity Donation Platform API",
+    "description": "Complete Postman collection for Auth, Users, Charities, Projects, Donations, Impact Reports, and Admin APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Donor\",\n  \"email\": \"donor@example.com\",\n  \"password\": \"Password@123\",\n  \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"donor@example.com\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh-token",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "refresh-token"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543210\",\n  \"address\": \"Raipur, India\",\n  \"email_reminders_enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "profile"]
+            }
+          }
+        },
+        {
+          "name": "My Donation History",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/donations",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "donations"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Charities",
+      "item": [
+        {
+          "name": "Browse Approved Charities",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/charities?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["charities"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Charity By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/charities/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["charities", "1"]
+            }
+          }
+        },
+        {
+          "name": "My Charity Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/charities/my-profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["charities", "my-profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Donations",
+      "item": [
+        {
+          "name": "Create Razorpay Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"charity_id\": 1,\n  \"project_id\": 1,\n  \"amount\": 500,\n  \"is_anonymous\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/donations/create-order",
+              "host": ["{{baseUrl}}"],
+              "path": ["donations", "create-order"]
+            }
+          }
+        },
+        {
+          "name": "Download PDF Receipt",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/donations/1/receipt",
+              "host": ["{{baseUrl}}"],
+              "path": ["donations", "1", "receipt"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Impact Reports",
+      "item": [
+        {
+          "name": "Publish Impact Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Winter Clothes Distributed\",\n  \"summary\": \"Distributed 300 blankets to families.\",\n  \"funds_utilized\": 15000,\n  \"project_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/impact-reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["impact-reports"]
+            }
+          }
+        },
+        {
+          "name": "Get Charity Impact Reports",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/impact-reports/charity/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["impact-reports", "charity", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Get All Charities",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/charities",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "charities"]
+            }
+          }
+        },
+        {
+          "name": "Approve Charity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/charities/1/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "charities", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Trigger Weekly Reminders",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/trigger-reminders",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "trigger-reminders"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
